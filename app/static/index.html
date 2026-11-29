@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PhishGuard</title>
+
+<link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/static/apple-touch-icon.png">
+
+<style>
+:root{--bg:#f7f8fa;--card:#fff;--tx:#1b1f24;--mut:#667085;--bd:#e4e7ec;--ok:#12b76a;--bad:#f04438;--ac:#3b5bdb}
+@media(prefers-color-scheme:dark){:root{--bg:#101318;--card:#1a1f27;--tx:#e8eaed;--mut:#98a2b3;--bd:#2a313c}}
+body{font-family:system-ui,sans-serif;background:var(--bg);color:var(--tx);margin:0;padding:2rem 1rem}
+main{max-width:720px;margin:auto}h1{margin:0 0 .25rem}p.s{color:var(--mut);margin-top:0}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:1.25rem;margin-top:1rem}
+textarea,input,select{width:100%;box-sizing:border-box;padding:.65rem;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);font:inherit}
+button{margin-top:.75rem;padding:.6rem 1.1rem;border:0;border-radius:8px;background:var(--ac);color:#fff;font:inherit;cursor:pointer}
+.tabs button{background:transparent;color:var(--tx);border:1px solid var(--bd);margin:0 .4rem 0 0}.tabs button.on{background:var(--ac);color:#fff}
+.verdict{font-size:1.3rem;font-weight:700}.bad{color:var(--bad)}.good{color:var(--ok)}
+.row{display:flex;gap:.5rem;align-items:center;margin:.3rem 0;font-size:.9rem}.bar{height:8px;border-radius:4px;flex:none}
+.name{width:170px;flex:none;color:var(--mut)}
+</style></head><body><main>
+<h1>PhishGuard</h1><p class="s">Phishing URL &amp; SMS spam detector with explanations</p>
+<div class="tabs"><button id="t1" class="on" onclick="tab(1)">URL</button><button id="t2" onclick="tab(2)">SMS</button></div>
+<div class="card">
+  <div id="p1"><input id="url" placeholder="http://secure-login-paypal.xyz/verify?id=123"></div>
+  <div id="p2" hidden><textarea id="sms" rows="4" placeholder="WINNER! Claim your free prize now..."></textarea></div>
+  <select id="engine" style="margin-top:.75rem"><option value="classical">Classical ML (fast)</option><option value="distilbert">DistilBERT</option></select>
+  <button onclick="go()">Analyze</button>
+</div>
+<div id="out" class="card" hidden></div>
+<script>
+let cur=1;const API=location.origin;
+function tab(n){cur=n;p1.hidden=n!=1;p2.hidden=n!=2;t1.className=n==1?'on':'';t2.className=n==2?'on':'';out.hidden=true}
+async function go(){
+  const body=cur==1?{url:url.value,engine:engine.value}:{text:sms.value,engine:engine.value};
+  out.hidden=false;out.textContent='Analyzing…';
+  try{
+    const r=await fetch(API+'/predict/'+(cur==1?'url':'sms'),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+    const d=await r.json();if(!r.ok)throw new Error(d.detail||'error');
+    const bad=d.label=='phishing'||d.label=='spam';
+    const max=Math.max(...d.explanation.map(e=>Math.abs(e.impact??e.value)),1e-9);
+    const conf = bad ? d.probability : 1 - d.probability;
+    out.innerHTML=`<div class="verdict ${bad?'bad':'good'}">${d.label.toUpperCase()} — ${(conf*100).toFixed(1)}% confident</div>
+    <p class="s">${cur==1?'Phishing':'Spam'} probability: ${(d.probability*100).toFixed(1)}%</p>
+    <p class="s">Why? (positive = pushes toward ${cur==1?'phishing':'spam'})</p>`+d.explanation.map(e=>{
+      const v=e.impact??e.value,w=Math.abs(v)/max*180;
+      return `<div class="row"><span class="name">${e.feature||e.token}${e.value!==undefined&&e.feature?' = '+e.value:''}</span><span class="bar" style="width:${w}px;background:${v>=0?'var(--bad)':'var(--ok)'}"></span><span>${v}</span></div>`}).join('');
+  }catch(e){out.textContent='Error: '+e.message}
+}
+</script></main></body></html>
