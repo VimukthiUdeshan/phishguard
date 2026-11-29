@@ -8,7 +8,7 @@ PhishGuard classifies **URLs** as phishing or legitimate and **SMS messages** as
 
 ## Demo
 
-<video src="./docs/media/demo.mp4" controls width="100%"></video>
+<video src="https://github.com/user-attachments/assets/35b9f65c-e520-4d37-a4a7-523a68cffd92" controls width="100%"></video>
 
 *Watch the walkthrough above: URL and SMS checks with the classical and DistilBERT engines, the explanation bars and the Chrome extension. Press play and unmute for sound.*
 
