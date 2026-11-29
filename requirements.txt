@@ -1,0 +1,16 @@
+pandas
+numpy
+scikit-learn
+xgboost
+matplotlib
+joblib
+shap
+fastapi
+uvicorn[standard]
+pydantic
+# Transformer part (heavy). Train this on Google Colab GPU if you have no GPU.
+torch
+transformers
+accelerate
+# tests
+pytest

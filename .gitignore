@@ -1,0 +1,29 @@
+# ---- Python ----
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# ---- Data and trained models (large; regenerate with the scripts) ----
+data/raw/*
+!data/raw/.gitkeep
+data/*.csv
+models/*
+!models/.gitkeep
+
+# ---- Archives and scratch folders ----
+*.zip
+colab_pkg/
+previous_results/
+
+# ---- Editor / OS ----
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# ---- Secrets ----
+.env
+kaggle.json
