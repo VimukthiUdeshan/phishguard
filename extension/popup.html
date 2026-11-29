@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  body { width: 320px; margin: 0; padding: 14px; font-family: system-ui, sans-serif; color: #1b1f24; }
+  h3 { margin: 0 0 2px; font-size: 15px; }
+  .host { color: #667085; font-size: 12px; margin-bottom: 10px; word-break: break-all; }
+  .verdict { font-size: 20px; font-weight: 700; }
+  .bad { color: #f04438; } .good { color: #12b76a; }
+  .sub { color: #667085; font-size: 12px; margin: 2px 0 10px; }
+  .row { display: flex; align-items: center; gap: 6px; margin: 4px 0; font-size: 12px; }
+  .name { width: 90px; color: #667085; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .bar { height: 7px; border-radius: 4px; }
+  .msg { font-size: 13px; color: #667085; }
+</style>
+</head>
+<body>
+  <h3>PhishGuard</h3>
+  <div class="host" id="host"></div>
+  <div id="r" class="msg">Checking...</div>
+  <script src="popup.js"></script>
+</body>
+</html>
