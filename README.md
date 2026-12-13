@@ -6,6 +6,8 @@
 
 PhishGuard classifies **URLs** as phishing or legitimate and **SMS messages** as spam or ham. It compares classical machine learning (Logistic Regression, Random Forest, XGBoost) with a fine-tuned **DistilBERT** transformer on identical splits, explains every prediction, and serves the models through a **FastAPI** service with a web interface, a **Chrome extension** and a **Docker** image.
 
+📄 **Project Report:** [Read the Full Project Report](docs/PhishGuard_Report.pdf)
+
 ## Demo
 
 https://github.com/user-attachments/assets/35b9f65c-e520-4d37-a4a7-523a68cffd92
